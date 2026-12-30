@@ -1,0 +1,38 @@
+{
+  "name": "search-drop-split",
+  "version": "1.0.0",
+  "description": "Drop in a Search Console export and see where the lost clicks went. The parts add up exactly. Nothing is uploaded.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Rehan Ur Rashid (https://rehanurrashid.com)",
+  "repository": { "type": "git", "url": "git+https://github.com/rehan-decodes/search-drop-split.git" },
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vite build && playwright test",
+    "simulate": "node tests/simulate.ts",
+    "sample": "node scripts/make-sample.ts",
+    "updates": "node scripts/refresh-updates.ts",
+    "media": "vite build && node scripts/media.ts"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "papaparse": "5.7.2",
+    "uplot": "1.6.32"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/papaparse": "5.5.3",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

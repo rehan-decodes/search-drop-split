@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Drop Split: where did the lost Google clicks go?</title>
+    <meta name="description" content="Drop in a Search Console export and see where the lost clicks went. The parts add up exactly. Nothing is uploaded." />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="theme-color" content="#FAFAF7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="top">
+      <span class="brand">Search Drop Split</span>
+      <a href="https://rehanurrashid.com/open-source/google-traffic-drop/" target="_blank" rel="noopener">What to do with the result</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Google sent you fewer clicks. See where they went.</h1>
+        <p class="lead">Drop in a Search Console export with two periods. Every lost click lands in one pile, and the piles add up to the exact loss. The file stays in this browser.</p>
+      </div>
+
+      <section class="card load" aria-labelledby="h-load">
+        <h2 id="h-load">Your export</h2>
+        <div class="two">
+          <div class="give">
+            <input class="sr" id="file" type="file" accept=".zip,.csv" multiple aria-describedby="file-help" />
+            <label class="drop" for="file"><b>Drop the zip here, or choose it</b><span id="file-help">The zip from Search Console, as it is</span></label>
+            <p class="problem" id="problem" role="alert"></p>
+            <div class="actions"><button type="button" class="plain" id="sample">Try the sample</button></div>
+            <noscript><p class="problem">This tool runs in your browser and needs JavaScript.</p></noscript>
+          </div>
+          <ol class="guide" aria-label="How to export the right file">
+            <li>
+              <svg viewBox="0 0 220 112" aria-hidden="true"><rect class="w" x="8" y="8" width="204" height="96" rx="8"/><text class="q" x="52" y="30" text-anchor="middle">Filter</text><text class="t" x="142" y="30" text-anchor="middle">Compare</text><path class="u" d="M98 38h88"/><path class="l" d="M8 39h204"/><circle class="o" cx="26" cy="58" r="5"/><circle class="d" cx="26" cy="58" r="2.4"/><text x="38" y="62">Last 28 days</text><text class="q" x="38" y="76">to previous period</text><circle class="o" cx="26" cy="92" r="5"/><path class="s" d="M40 92h96"/></svg>
+              <p><b>Compare two periods.</b> Open Performance, press the date filter and choose Compare.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 220 112" aria-hidden="true"><rect class="w" x="8" y="8" width="204" height="96" rx="8"/><text class="t" x="150" y="28">Export</text><path class="a" d="M138 18v8m-3.500-3.500 3.500 3.500 3.500-3.500M133 30h10"/><rect class="m" x="70" y="38" width="134" height="60" rx="6"/><path class="s" d="M82 50h76"/><rect class="g" x="74" y="59" width="126" height="18" rx="4"/><text class="t" x="82" y="72">Download CSV</text><path class="s" d="M82 88h60"/></svg>
+              <p><b>Download CSV.</b> Press Export at the top right. You get one zip.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 220 112" aria-hidden="true"><rect class="w dash" x="8" y="8" width="204" height="96" rx="8"/><path class="m" d="M88 24h34l12 12v48a4 4 0 0 1-4 4H88a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z"/><path class="l" d="M122 24v12h12"/><text class="t" x="109" y="66" text-anchor="middle">.zip</text></svg>
+              <p><b>Drop it here.</b> No need to unpack or rename it.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <div id="result" class="result" tabindex="-1" hidden></div>
+    </main>
+    <footer>
+      <p>Your file is read in this browser and is never sent or stored. The page asks Google for its public list of ranking updates, and nothing from your file goes with it.</p>
+      <p>
+        Made by <a href="https://rehanurrashid.com" target="_blank" rel="noopener">Rehan Ur Rashid</a>.
+        <a href="https://github.com/rehan-decodes/search-drop-split" target="_blank" rel="noopener">Code on GitHub</a>.
+        <a href="licences.txt" target="_blank">Licences</a>.
+        Not affiliated with Google.
+      </p>
+    </footer>
+    <script type="module" src="/src/ui.ts"></script>
+  </body>
+</html>

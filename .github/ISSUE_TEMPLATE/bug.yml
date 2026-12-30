@@ -1,0 +1,25 @@
+name: Bug or unreadable export
+description: The page could not read a file, read it wrongly, or something broke
+body:
+  - type: markdown
+    attributes:
+      value: Please use invented rows. Never paste real client or site data here, because issues are public.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did, and what happened
+    validations: { required: true }
+  - type: textarea
+    id: sample
+    attributes:
+      label: File names, the header row and one invented row
+      description: The language of your Search Console and the dates you picked help too.
+      placeholder: |
+        Queries.csv
+        Top queries,Last 28 days Clicks,Previous 28 days Clicks,...
+        garden shed ideas,120,210,...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Windows
