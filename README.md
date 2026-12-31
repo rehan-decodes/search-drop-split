@@ -97,4 +97,4 @@ This project isn't affiliated with Google.
 
 ## License
 
-MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). What to do about each pile is on [the project page](https://rehanurrashid.com/open-source/google-traffic-drop/), and the way of working behind it is the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
+MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). What to do about each pile is on [the project page](https://rehanurrashid.com/google-traffic-drop/), and the way of working behind it is the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
