@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where did the lost Google clicks go?</title>
+    <meta name="claude:search" content="An explainer about falling Google traffic. Three invented websites lose a fifth of their clicks and the visitor guesses which one was outranked. A step chart splits each loss into fewer searches, lower position and fewer clicks at the same position. Three sliders change the piles live, and the visitor can paste rows from their own Search Console export. A white page with charts. Also called an SEO traffic drop analysis or click attribution demo." />
+    <meta name="description" content="Explore three invented traffic drops that look the same on a chart but come from different causes. Move a slider, watch the piles change. Demo data." />
+  </head>
+  <body>
+    <header class="top">
+      <span class="brand">Search Drop Split</span>
+      <a href="https://rehanurrashid.com/open-source/google-traffic-drop/" target="_blank" rel="noopener">Use the full tool</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Where did the lost Google clicks go?</h1>
+        <p class="lead">Three websites each lost a fifth of their clicks from Google. On a chart they look the same. The causes are different, and so is what you should do next.</p>
+        <p class="lead">All three sites and their numbers are invented.</p>
+      </div>
+
+      <section class="card" aria-labelledby="h-guess">
+        <h2 id="h-guess">Which site was outranked?</h2>
+        <p class="hint">Pick one. You can't really tell from these charts, and that is the point.</p>
+        <div class="sites" id="sites"></div>
+      </section>
+
+      <section class="card" id="answer" aria-labelledby="h-answer" hidden></section>
+
+      <section class="card" aria-labelledby="h-move">
+        <h2 id="h-move">Break it yourself</h2>
+        <p class="hint">This is the garden shop before the drop. Move one slider, then two together.</p>
+        <div class="sliders" id="sliders"></div>
+        <div id="moved"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-own">
+        <h2 id="h-own">Try it with your own rows</h2>
+        <p class="hint">In Search Console open Performance, compare two periods, then choose Export and Download CSV. Open the Queries file from the zip, copy everything with the first line, and paste it here.</p>
+        <div class="field wide">
+          <label for="rows">Your rows</label>
+          <textarea id="rows" rows="6" spellcheck="false" autocapitalize="off" aria-describedby="rows-note"></textarea>
+          <p class="hint" id="rows-note">Your rows stay in this page. It sends them nowhere, stores nothing and uses no AI.</p>
+        </div>
+        <p class="problem" id="problem" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="main" id="split">Split the clicks</button>
+          <button type="button" class="plain" id="example">Fill in an example</button>
+        </div>
+        <div id="own" class="own" tabindex="-1" hidden></div>
+      </section>
+    </main>
+    <footer>
+      <p>The piles say where the clicks went, never why. That part still needs a person.</p>
+      <p>
+        Made by <a href="https://rehanurrashid.com" target="_blank" rel="noopener">Rehan Ur Rashid</a>.
+        <a href="https://github.com/rehan-decodes/search-drop-split" target="_blank" rel="noopener">Code on GitHub</a>.
+        Not affiliated with Google.
+      </p>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

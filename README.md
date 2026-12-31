@@ -44,7 +44,7 @@ Use two periods of the same length. Two separate exports work as well, with a wa
 | Queries that vanished or appeared | A search that stopped or started showing you | That it's really gone. It may only be too rare to list |
 | Clicks Google does not list | Rare queries, hidden for privacy | Anything. Nobody can split these |
 
-Click a pile and you'll see the ten queries or pages behind it. Type your brand words to see brand searches apart from the rest. At the end there's a plain text summary to copy into an email or a report.
+Click a pile and you'll see up to ten queries or pages behind it. Clicks that Google doesn't list have none. Type your brand words to see brand searches apart from the rest. At the end there's a plain text summary to copy into an email or a report.
 
 If a Google ranking update overlaps your dates, the page says "overlaps". It doesn't say "caused by", because the file can't show that.
 
@@ -60,7 +60,7 @@ The sum is always exact. A test checks that on 5,000 random sites. **The size of
 | Every position 3 places better | 7,119 | 5 | 8,558 | -1,449 |
 | 40% fewer clicks at the same position | -3,135 | 6 | -246 | -2,895 |
 
-Losses come out close. Gains in position come out about 20% too high, and the difference shows up as a false loss at the same position. When either of those two piles is too small to trust, the page marks it "too close to call".
+The parts can miss the total by a few clicks, because one small pile, impressions with a moved position, isn't in this table. The [full table](docs/method.md) has it. Losses come out close. Gains in position come out about 20% too high, and the difference shows up as a false loss at the same position. When either of those two piles is too small to trust, the page marks it "too close to call".
 
 The formulas, and more of what goes wrong, are in [docs/method.md](docs/method.md).
 

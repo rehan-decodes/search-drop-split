@@ -1,0 +1,5 @@
+/* Only the Claude artifact has a dark mode: its viewer sets data-theme, or leaves it to the device. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { DARK }
+}
+:root[data-theme='dark'] { DARK }

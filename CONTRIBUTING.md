@@ -17,6 +17,8 @@ To add a case:
 2. For the maths, add a case to `CASES` in `tests/simulate.ts` and run `npm run simulate`. If the numbers in `docs/method.md` change, change them there too.
 3. For a new error in Google's data, add it to `src/data/known-errors.json` with the date you checked.
 
+`npm run artifact` builds `dist-artifact/index.html`, one file with three invented sites for a Claude artifact. It uses the same engine, and the browser tests run on it too.
+
 `npm run updates` refreshes the list of ranking updates that ships with the page.
 
 The piles must always add up to the total exactly. A change that breaks this won't be merged.

@@ -1,29 +1,15 @@
 import './style.css';
 import { type Group, brandTest, folders } from './brand.ts';
+import { chart } from './chart.ts';
 import { FEWEST, LEAK, addsUp, badDates, coverage, errorsChecked, tooFew, warnings } from './checks.ts';
+import { button, el, link } from './dom.ts';
 import { addDays } from './periods.ts';
 import { type Export, type InputFile, MAX_ZIP, ReadError, readExport, swap } from './read.ts';
 import { PILES, type Pile, type Split, type SplitRow, addUp, split, toWhole, topOf } from './split.ts';
-import { flag, headline, largest, summary, verdict } from './summary.ts';
+import { headline, largest, summary, verdict } from './summary.ts';
 import { BUNDLED, type Overlap, type Update, getUpdates, overlaps } from './updates.ts';
-import { LIMIT, MEANS, date, percent, pileName, signed, whole } from './words.ts';
+import { LIMIT, date, percent, pileName, signed, whole } from './words.ts';
 
-type Attrs = Record<string, string | number | boolean | ((e: never) => void)>;
-/** Text is always added as text, never as HTML: a search query can hold anything. */
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...kids: Array<Node | string>): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  for (const [name, v] of Object.entries(attrs)) {
-    if (typeof v === 'function') node.addEventListener(name, v as EventListener);
-    else if (typeof v === 'boolean') node.toggleAttribute(name, v);
-    // Set this way because the page's security policy blocks style attributes.
-    else if (name === 'style') node.style.cssText = String(v);
-    else node.setAttribute(name, String(v));
-  }
-  node.append(...kids);
-  return node;
-}
-const link = (href: string, text: string) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
-const button = (text: string, look: string, click: () => void, more: Attrs = {}) => el('button', { type: 'button', class: look, click, ...more }, text);
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 // ------------------------------------------------------------------- state
@@ -185,56 +171,18 @@ function drawBar(): void {
     el('p', { class: 'lead' }, verdict(s, pages)),
     ...(pages ? [el('p', { class: 'hint' }, 'Google counts a click once per page here, so this total differs a little from the total by query. A page ranks for many queries, so its average position is a rougher guide.')] : []),
     ...(part < 0.5 && !pages ? [el('p', { class: 'warn' }, `Google names the query for only ${percent(part)} of your clicks in at least one period. The rest sit in "Clicks Google does not list".`, e.pages.length ? ' Split by page to see more of them.' : '')] : []),
-    chart(s, pages),
+    chart(s, pages, (p) => {
+      pile = p;
+      drawDetails();
+      details.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      details.querySelector('select')?.focus({ preventScroll: true });
+    }),
     el('p', { class: 'sum' }, `Sum ${signed(PILES.reduce((n, p) => n + s.piles[p], 0))}. ${addsUp(s) ? 'Matches the total.' : 'Does not match the total. Please report this.'}`),
     el('div', { class: 'limit' }, el('h3', {}, 'What this cannot tell you'), el('p', {}, LIMIT)),
     el('p', { class: 'hint' }, s.curve.own
       ? `Measured on ${whole(s.curve.rows)} of your own ${by}: when position goes from 3 to 4, clicks per impression fall by about ${percent(1 - (4 / 3) ** s.curve.b)}.`
       : `Your list is too short to measure how fast clicks fall with position, so I used a general guess: from position 3 to 4 they fall by about ${percent(1 - (4 / 3) ** s.curve.b)}.`,
     ` Position and same-position clicks can leak into each other, usually by less than ${percent(LEAK)} of the clicks before. Smaller piles are marked "too close to call".`));
-}
-
-/** The whole bar on top, then the part that changed, enlarged, with one step for each pile. */
-function chart(s: Split, pages: boolean): HTMLElement {
-  const top = Math.max(s.before, s.after);
-  const kept = Math.min(s.before, s.after);
-  const steps: Array<[number, number]> = [];
-  let at = s.before;
-  for (const p of PILES) { steps.push([at, at + s.piles[p]]); at += s.piles[p]; }
-  const all = steps.flat();
-  const [low, high] = [Math.min(...all, kept), Math.max(...all, top)];
-  const x = (v: number) => (100 * (v - low)) / (high - low || 1);
-  const [a, b] = [(100 * Math.max(0, low)) / Math.max(high, 1), 100];
-  const ns = 'http://www.w3.org/2000/svg';
-  const funnel = document.createElementNS(ns, 'svg');
-  funnel.setAttribute('viewBox', '0 0 100 100');
-  funnel.setAttribute('preserveAspectRatio', 'none');
-  funnel.setAttribute('aria-hidden', 'true');
-  const shape = document.createElementNS(ns, 'polygon');
-  shape.setAttribute('points', `${a},0 ${b},0 100,100 0,100`);
-  funnel.append(shape);
-  const whole100 = (n: number) => `${(100 * n) / Math.max(high, 1)}%`;
-  const total = el('div', { class: 'total' },
-    el('div', { class: 'ends' }, el('span', {}, el('b', {}, whole(s.before)), ' before'), el('span', {}, el('b', {}, whole(s.after)), ' after')),
-    el('div', { class: 'whole' },
-      el('i', { class: 'kept', style: `width:${whole100(kept)}` }),
-      el('i', { class: 'moved', style: `width:${whole100(top - kept)}` })),
-    funnel);
-  const list = el('ul', { class: 'steps' }, ...PILES.map((p, i) => {
-    const n = s.piles[p];
-    const [from, to] = steps[i]!;
-    const mark = flag(s, p);
-    return el('li', { class: n ? '' : 'zero' },
-      el('div', { class: 'name' },
-        el('button', { type: 'button', class: 'pile', 'data-pile': p, 'aria-label': `${pileName(p, n, pages)}, show the ${by}`, click: () => { pile = p; drawDetails(); details.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); details.querySelector('select')?.focus({ preventScroll: true }); } }, pileName(p, n, pages)),
-        mark ? el('span', { class: 'mark' }, mark) : '',
-        el('p', {}, pages && p === 'hidden' ? 'Pages do not have this pile. Google lists almost every page.' : MEANS[p])),
-      el('div', { class: 'track', 'aria-hidden': 'true' },
-        el('i', { class: `fill ${p}`, style: `left:${x(Math.min(from, to))}%;width:${x(Math.max(from, to)) - x(Math.min(from, to))}%` }),
-        el('i', { class: 'edge', style: `left:${x(to)}%` })),
-      el('b', { class: 'n' }, signed(n)));
-  }));
-  return el('div', { class: 'chart' }, total, list);
 }
 
 const mine = (rows: SplitRow[]): SplitRow[] => {

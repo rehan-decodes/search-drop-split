@@ -38,7 +38,8 @@ function splitRow(row: Row, b: number): SplitRow {
     // Stretching a small click rate upwards instead overshot by 71% in the simulator.
     if (p0 > 0 && p1 > 0) parts.rank = p1 >= p0 ? seen * (r0 * (p1 / p0) ** b - r0) : seen * (r1 - r1 * (p0 / p1) ** b);
     parts.ctr = change - impressions - parts.rank;
-    parts[p0 > 0 && p1 > 0 && Math.abs(p1 - p0) < 1 ? 'demand' : 'unproven'] = impressions;
+    // The small margin is for decimals: 3.35 - 2.35 is a hair under 1 on a computer.
+    parts[p0 > 0 && p1 > 0 && Math.abs(p1 - p0) < 1 - 1e-9 ? 'demand' : 'unproven'] = impressions;
   }
   return { row, change, parts, clear: beyondChance(c0, c1) };
 }

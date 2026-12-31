@@ -83,3 +83,11 @@ describe('the rows behind a pile', () => {
   it('are none for an empty pile', () => expect(topOf(rows, 'list')).toEqual([]));
   it('mark what could be chance', () => expect(rows.map((r) => r.clear)).toEqual([false, true, true, false]));
 });
+
+it('a move of exactly one place is never called steady, whatever the decimals do', () => {
+  for (let p = 1.01; p < 9; p += 0.01) {
+    const p0 = Math.round(p * 100) / 100;
+    const p1 = Math.round((p0 + 1) * 100) / 100;
+    expect(split([{ k: 'q', c0: 50, c1: 20, i0: 500, i1: 300, p0, p1 }]).piles.demand).toBe(0);
+  }
+});
